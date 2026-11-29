@@ -320,7 +320,7 @@ export default function ServicesPage() {
             <div className="relative w-full max-w-[420px] aspect-[4/5] rounded-none overflow-hidden border-2 border-black bg-neutral-900 shadow-[0_8px_0_0_#000000]">
               <Image
                 src="/services/culinary.jpg"
-                alt="Jay's Kitchen culinary services — event catering, home cooking, and meal prep"
+                alt="Jay's Kitchen "
                 fill
                 sizes="(max-width: 1024px) 90vw, 420px"
                 className="object-cover object-center"
@@ -462,7 +462,7 @@ export default function ServicesPage() {
             <div className="relative w-full max-w-[420px] aspect-[4/5] rounded-none overflow-hidden border-2 border-black bg-neutral-900 shadow-[0_8px_0_0_#000000]">
               <Image
                 src="/services/personalized.jpg"
-                alt="Jay's Kitchen personalized services — private chef, cooking classes, and menu planning"
+                alt="Jay's Kitchen "
                 fill
                 sizes="(max-width: 1024px) 90vw, 420px"
                 className="object-cover object-center"
@@ -608,7 +608,7 @@ export default function ServicesPage() {
             <div className="relative w-full max-w-[420px] aspect-[4/5] rounded-none overflow-hidden border-2 border-black bg-neutral-900 shadow-[0_8px_0_0_#000000]">
               <Image
                 src="/services/advisory.jpg"
-                alt="Jay's Kitchen advisory and prep — dietary-specific meals and event-specific menus"
+                alt="Jay's Kitchen "
                 fill
                 sizes="(max-width: 1024px) 90vw, 420px"
                 className="object-cover object-center"

@@ -160,7 +160,7 @@ export default function Services() {
             {/* Adjust mobile width (max-w-[360px] sm:max-w-[420px]), desktop width (lg:max-w-[450px]), and height (aspect-[4/4.6]) here */}
             <div className="relative w-full max-w-[360px] sm:max-w-[420px] lg:max-w-[450px] aspect-[4/4.6] rounded-3xl bg-neutral-900 overflow-hidden shadow-[0_14px_35px_rgba(0,0,0,0.65)] transform-gpu isolate">
               <Image
-                src="/services/catering.webp"
+                src="/services/culinary.jpg"
                 alt="Imcoming image"
                 fill
                 sizes="(max-width: 1024px) 420px, 450px"

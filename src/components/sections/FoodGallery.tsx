@@ -5,7 +5,7 @@ import { motion, Variants } from "framer-motion";
 
 const galleryImages = [
   { id: 1, src: "/favourite/fav-1.webp", alt: "Freshly packed meal 1" },
-  { id: 2, src: "/favourite/fav-2.webp", alt: "Freshly packed meal 2" },
+  { id: 2, src: "/kitchen/kitchen-7.webp", alt: "Freshly packed meal 2" },
   { id: 3, src: "/favourite/fav-3.webp", alt: "Freshly packed meal 3" },
   { id: 4, src: "/favourite/fav-4.webp", alt: "Freshly packed meal 4" },
 ];

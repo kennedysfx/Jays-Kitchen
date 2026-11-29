@@ -110,7 +110,7 @@ export default function ContactPage() {
             </Link>
 
             <Link
-              href="#catering-enquiry"
+              href="/services#culinary-services"
               className="inline-flex items-center justify-center bg-neutral-950/60 hover:bg-white text-white hover:text-neutral-950 font-satoshi font-bold text-sm sm:text-base px-7 sm:px-8 py-3.5 rounded-full border-2 border-white transition-colors duration-200"
             >
               Catering Enquiry

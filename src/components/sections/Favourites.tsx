@@ -65,7 +65,7 @@ const favouriteItems = [
   },
   {
     id: 2,
-    image: "/favourite/fav-2.webp",
+    image: "/kitchen/kitchen-7.webp",
     alt: "Favourite Dish 2",
     name: "White Rice & Chicken Sauce",
     description:
