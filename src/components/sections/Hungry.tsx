@@ -67,7 +67,7 @@ export default function Hungry() {
           </Link>
 
           <Link
-            href="#services"
+            href="/services"
             className="inline-flex items-center justify-center bg-white text-neutral-950 hover:bg-neutral-100 font-satoshi font-bold text-sm lg:text-sm px-7 lg:px-8 py-3 lg:py-3 rounded-full border-2 border-black shadow-[4px_4px_0_0_#000000] hover:shadow-[2px_2px_0_0_#000000] hover:translate-x-[2px] hover:translate-y-[2px] transition-all duration-200"
           >
             Our Services

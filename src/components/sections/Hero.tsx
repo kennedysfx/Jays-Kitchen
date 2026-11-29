@@ -7,7 +7,9 @@ import Link from "next/link";
 
 function Hero() {
   return (
-    <section className="relative w-full min-h-screen bg-[#050505] flex flex-col lg:flex-row overflow-hidden gap-0">
+    <section 
+    id="home"
+    className="relative w-full min-h-screen bg-[#050505] flex flex-col lg:flex-row overflow-hidden gap-0">
       
       {/* 
         1. Video Content 
