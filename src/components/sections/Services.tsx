@@ -19,10 +19,10 @@ const PillStarIcon = () => (
 );
 
 const compactServices = [
-  "Delivery & Takeaway",
-  "Personalized Private Chef",
-  "Specialty & Custom Menus",
-  "Consultation & Kitchen Extras",
+  "Culinary Services",
+  "Personalised Services",
+  "Specialty Services",
+  "Other Services",
 ];
 
 export default function Services() {
