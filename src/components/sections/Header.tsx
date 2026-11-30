@@ -9,7 +9,7 @@ import CartButton from "@/components/cart/CartButton";
 const navLinks = [
   { name: "Home", href: "/#home" },
   { name: "Favourite", href: "/#favourite" },
-  { name: "Menu", href: "/#menu" },
+  { name: "Menu", href: "/menu" },
   { name: "How It Works", href: "/#how-it-works" },
   { name: "Reviews", href: "/#reviews" },
   { name: "Our Services", href: "/services" },
