@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 import ScrollToTop from "../components/ScrollToTop";
 import Footer from "@/components/sections/Footer";
+import { CartProvider } from "@/context/CartContext";
+import CartDrawer from "@/components/cart/CartDrawer";
 
 export const metadata: Metadata = {
   title: "Jay's Kitchen | Home Of Scrumptious Cuisines",
@@ -32,9 +34,12 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/logo-black.png?v=2" />
       </head>
       <body className="antialiased bg-[#050505] text-[#FAFAFA] selection:bg-brand-gold/30 flex flex-col min-h-screen">
+      <CartProvider>
         <ScrollToTop />
         <div className="flex-1">{children}</div>
         <Footer />
+        <CartDrawer />
+        </CartProvider>
       </body>
     </html>
   );

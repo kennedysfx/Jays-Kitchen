@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
+import CartButton from "@/components/cart/CartButton";
 
 const navLinks = [
   { name: "Home", href: "/#home" },
@@ -78,36 +79,39 @@ export default function Header({
           <div className="container mx-auto px-6 h-16 flex items-center justify-between">
             {/* Logo + Site Name */}
             <div className="flex-shrink-0 flex items-center gap-3 z-50">
-              <Link href="/" className="relative block w-[60px] h-[60px] rounded-full overflow-hidden">
-            <Image
-              src="/logo-black.png"
-              alt="Jay's Kitchen Logo"
-              fill
-              sizes="(max-width: 768px) 150px, 250px"
-              className={`object-contain transition-opacity duration-300 ${
-                showSolid ? "opacity-100" : "opacity-0"
-              }`}
-            />
-            <Image
-              src="/logo-white.png"
-              alt="Jay's Kitchen Logo"
-              fill
-              sizes="(max-width: 768px) 150px, 250px"
-              className={`object-contain transition-opacity duration-300 ${
-              showSolid ? "opacity-0" : "opacity-100"
-              }`}
-            />
+              <Link
+                href="/"
+                className="relative block w-[60px] h-[60px] rounded-full overflow-hidden"
+              >
+                <Image
+                  src="/logo-black.png"
+                  alt="Jay's Kitchen Logo"
+                  fill
+                  sizes="(max-width: 768px) 150px, 250px"
+                  className={`object-contain transition-opacity duration-300 ${
+                    showSolid ? "opacity-100" : "opacity-0"
+                  }`}
+                />
+                <Image
+                  src="/logo-white.png"
+                  alt="Jay's Kitchen Logo"
+                  fill
+                  sizes="(max-width: 768px) 150px, 250px"
+                  className={`object-contain transition-opacity duration-300 ${
+                    showSolid ? "opacity-0" : "opacity-100"
+                  }`}
+                />
               </Link>
 
-{/* Site Name — color synced with header state, apostrophe fixed gold */}
-<Link
-  href="/"
-  className={`font-satoshi font-bold tracking-wide text-base sm:text-lg transition-colors duration-300 ${
-    showSolid ? "text-neutral-950" : "text-white"
-  }`}
->
-  Jay<span className="text-[#FFD600]">&apos;</span>s Kitchen
-</Link>
+              {/* Site Name — color synced with header state, apostrophe fixed gold */}
+              <Link
+                href="/"
+                className={`font-satoshi font-bold tracking-wide text-base sm:text-lg transition-colors duration-300 ${
+                  showSolid ? "text-neutral-950" : "text-white"
+                }`}
+              >
+                Jay<span className="text-[#FFD600]">&apos;</span>s Kitchen
+              </Link>
             </div>
 
             {/* Desktop nav */}
@@ -123,8 +127,10 @@ export default function Header({
               ))}
             </nav>
 
-            {/* Desktop order button */}
-            <div className="hidden xl:flex items-center">
+            {/* Desktop bag icon + order button */}
+            <div className="hidden xl:flex items-center gap-3.5">
+              <CartButton showSolid={showSolid} />
+
               <button
                 className={`px-8 py-2.5 font-satoshi uppercase tracking-widest font-bold text-xs transition-all duration-300 border rounded-r-[20px] ${
                   showSolid
@@ -136,29 +142,36 @@ export default function Header({
               </button>
             </div>
 
-            {/* Mobile hamburger */}
-            <button
-              className="xl:hidden flex flex-col items-end justify-center gap-[6px] w-10 h-10 focus:outline-none"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              aria-expanded={isMobileMenuOpen}
-              aria-label="Toggle menu"
-            >
-              <span
-                className={`block h-[2px] bg-current transition-all duration-300 ${
-                  isMobileMenuOpen ? "w-8 translate-y-[8px] rotate-45" : "w-6"
-                }`}
+            {/* Mobile bag icon + hamburger */}
+            <div className="xl:hidden flex items-center gap-3">
+              <CartButton
+                showSolid={showSolid}
+                onBeforeOpen={() => setIsMobileMenuOpen(false)}
               />
-              <span
-                className={`block h-[2px] bg-current transition-all duration-300 ${
-                  isMobileMenuOpen ? "opacity-0" : "w-9"
-                }`}
-              />
-              <span
-                className={`block h-[2px] bg-current transition-all duration-300 ${
-                  isMobileMenuOpen ? "w-8 -translate-y-[8px] -rotate-45" : "w-6"
-                }`}
-              />
-            </button>
+
+              <button
+                className="flex flex-col items-end justify-center gap-[6px] w-10 h-10 focus:outline-none"
+                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                aria-expanded={isMobileMenuOpen}
+                aria-label="Toggle menu"
+              >
+                <span
+                  className={`block h-[2px] bg-current transition-all duration-300 ${
+                    isMobileMenuOpen ? "w-8 translate-y-[8px] rotate-45" : "w-6"
+                  }`}
+                />
+                <span
+                  className={`block h-[2px] bg-current transition-all duration-300 ${
+                    isMobileMenuOpen ? "opacity-0" : "w-9"
+                  }`}
+                />
+                <span
+                  className={`block h-[2px] bg-current transition-all duration-300 ${
+                    isMobileMenuOpen ? "w-8 -translate-y-[8px] -rotate-45" : "w-6"
+                  }`}
+                />
+              </button>
+            </div>
           </div>
         </div>
 

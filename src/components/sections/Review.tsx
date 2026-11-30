@@ -70,35 +70,35 @@ interface ReviewItem {
 const reviews: ReviewItem[] = [
   {
     id: 1,
-    name: "Jennifer",
+    name: "Gifty",
     order: "White Rice & Chicken Sauce",
     quote:
-      "Thanks love. I really enjoyed the food, please when next you make the sauce let me know, I want to get again. Everything arrived hot and neatly packed.",
-    avatar: "/reviews/jennifer.webp",
+      "Thanks love. I really enjoyed the food, please when next you make the sauce let me know, I want to get again.",
+    avatar: "/reviews/gifty.webp",
   },
   {
     id: 2,
-    name: "Oma",
+    name: "Bridget",
     order: "White Rice & Chicken Sauce",
     quote:
-      "Absolutely, the food is scrumptious. I've never had chicken sauce that tastes so good like yours for a very long time. The chicken is well marinated and the sauce has a balanced taste.",
-    avatar: "/reviews/oma.webp",
+      "Absolutely, the food is scrumptious. I've never had chicken sauce that tastes so good like yours for a very long time. The chicken is well marinated and the sauce has a balanced taste. Tomorrow please keep two plates of peppered chicken for me.",
+    avatar: "/reviews/bridget.webp",
   },
   {
     id: 3,
-    name: "Derah",
+    name: "Chike",
     order: "Party Jollof Rice & Peppered Chicken",
     quote:
       "It was really nice, liked the proteins in it, thank you very much. The smoky party jollof flavour came through properly and the portion was very generous.",
-    avatar: "/reviews/derah.webp",
+    avatar: "/reviews/chike.webp",
   },
   {
     id: 4,
-    name: "Amaka",
+    name: "Odogwu wife",
     order: "Edikaikong Soup & Swallow",
     quote:
-      "John Johnn, you dey cookkkkk, what's the secret? Thanks for the fufu. The soup was loaded with assorted meat and fresh vegetables—felt just like homemade Sunday cooking.",
-    avatar: "/reviews/amaka.webp",
+      "John Johnn, you dey cookkkkk, what's the secret? Thanks for the fufu. The soup was loaded with assorted meat and fresh vegetables, felt just like homemade Sunday cooking.",
+    avatar: "/reviews/odogwu-wife.webp",
   },
 ];
 
@@ -133,6 +133,53 @@ const itemVariants: Variants = {
     transition: { duration: 0.55, ease: "easeOut" },
   },
 };
+
+// ---------------------------------------------------------------
+// ANIMATED RATING STARS (EXCELLENT row)
+// STAR_DELAY = seconds between each star appearing. Change it to speed up / slow down.
+// ---------------------------------------------------------------
+const STAR_DELAY = 0.3;
+
+const starsContainerVariants: Variants = {
+  hidden: {},
+  visible: {
+    transition: { staggerChildren: STAR_DELAY, delayChildren: 0.2 },
+  },
+};
+
+const starItemVariants: Variants = {
+  hidden: { opacity: 0, scale: 0.3, rotate: -25 },
+  visible: {
+    opacity: 1,
+    scale: 1,
+    rotate: 0,
+    transition: { type: "spring", stiffness: 260, damping: 14 },
+  },
+};
+
+function AnimatedStars({
+  size = 22,
+  className = "",
+}: {
+  size?: number;
+  className?: string;
+}) {
+  return (
+    <motion.div
+      variants={starsContainerVariants}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.6 }}
+      className={`flex items-center gap-1 ${className}`}
+    >
+      {[...Array(5)].map((_, i) => (
+        <motion.span key={i} variants={starItemVariants} className="inline-flex">
+          <StarIcon size={size} />
+        </motion.span>
+      ))}
+    </motion.div>
+  );
+}
 
 function ReviewerAvatar({ name, src }: { name: string; src: string }) {
   const [imgError, setImgError] = useState(false);
@@ -332,11 +379,7 @@ export default function ReviewsA() {
             <p className="font-clash font-bold text-2xl tracking-wide text-neutral-950 uppercase mb-2">
               EXCELLENT
             </p>
-            <div className="flex items-center gap-1 mb-2">
-              {[...Array(5)].map((_, i) => (
-                <StarIcon key={i} size={22} />
-              ))}
-            </div>
+            <AnimatedStars size={22} className="mb-2" />
             <p className="font-satoshi text-xs sm:text-sm text-neutral-700 mb-3">
               Based on <span className="font-bold text-neutral-950">verified</span>{" "}
               orders
@@ -430,11 +473,7 @@ export default function ReviewsA() {
             <p className="font-clash font-bold text-2xl tracking-wide text-neutral-950 uppercase mb-1.5">
               EXCELLENT
             </p>
-            <div className="flex items-center gap-1 mb-1.5">
-              {[...Array(5)].map((_, i) => (
-                <StarIcon key={i} size={22} />
-              ))}
-            </div>
+            <AnimatedStars size={22} className="mb-1.5" />
             <p className="font-satoshi text-xs text-neutral-800 mb-2">
               Based on <span className="font-bold">verified</span> customer orders
             </p>
