@@ -114,6 +114,149 @@ const BEST_SELLERS: BestSellerItem[] = [
 ];
 
 
+interface RicePastaItem {
+  id: number;
+  name: string;
+  description: string;
+  priceSmall: string;
+  priceSmallNum: number;
+  priceBig: string;
+  priceBigNum: number;
+  image: string;
+}
+
+const RICE_AND_PASTA_ITEMS: RicePastaItem[] = [
+  {
+    id: 101,
+    name: "Party Jollof Rice and Peppered Chicken",
+    description: "Classic party jollof served with well-seasoned peppered chicken.",
+    priceSmall: "₦3,000",
+    priceSmallNum: 3000,
+    priceBig: "₦3,500",
+    priceBigNum: 3500,
+    image: "/favourite/fav-4.webp",
+  },
+  {
+    id: 102,
+    name: "Fried Rice and Chicken",
+    description: "Savory fried rice paired with tender chicken.",
+    priceSmall: "₦2,800",
+    priceSmallNum: 2800,
+    priceBig: "₦3,300",
+    priceBigNum: 3300,
+    image: "/kitchen/kitchen-7.webp",
+  },
+  {
+    id: 103,
+    name: "White Rice and Chicken Sauce",
+    description: "Steamed white rice served with rich chicken sauce.",
+    priceSmall: "₦2,800",
+    priceSmallNum: 2800,
+    priceBig: "₦3,300",
+    priceBigNum: 3300,
+    image: "/favourite/fav-1.webp",
+  },
+  {
+    id: 104,
+    name: "White Rice and Peppered Chicken Stew",
+    description: "White rice served with spicy peppered chicken stew.",
+    priceSmall: "₦3,500",
+    priceSmallNum: 3500,
+    priceBig: "₦4,000",
+    priceBigNum: 4000,
+    image: "/favourite/fav-1.webp",
+  },
+  {
+    id: 105,
+    name: "White Rice and Chicken Pepper Soup",
+    description: "Steamed white rice paired with warm, spiced chicken pepper soup.",
+    priceSmall: "₦2,800",
+    priceSmallNum: 2800,
+    priceBig: "₦3,500",
+    priceBigNum: 3500,
+    image: "/favourite/fav-1.webp",
+  },
+  {
+    id: 106,
+    name: "White Spaghetti and Peppered Chicken Stew",
+    description: "Boiled white spaghetti served with rich peppered chicken stew.",
+    priceSmall: "₦3,700",
+    priceSmallNum: 3700,
+    priceBig: "₦4,200",
+    priceBigNum: 4200,
+    image: "/kitchen/kitchen-7.webp",
+  },
+  {
+    id: 107,
+    name: "Garnished Jollof Spaghetti and Chicken",
+    description: "Seasoned jollof spaghetti finished with garnish and chicken.",
+    priceSmall: "₦2,800",
+    priceSmallNum: 2800,
+    priceBig: "₦3,300",
+    priceBigNum: 3300,
+    image: "/favourite/fav-4.webp",
+  },
+];
+
+
+interface SoupSwallowItem {
+  id: number;
+  name: string;
+  description: string;
+  priceSmall: string;
+  priceSmallNum: number;
+  priceBig: string;
+  priceBigNum: number;
+}
+
+const SOUPS_AND_SWALLOW_ITEMS: SoupSwallowItem[] = [
+  {
+    id: 201,
+    name: "Edikaikong Soup with Swallow",
+    description: "Rich fluted pumpkin and waterleaf soup simmered with assorted meats and paired with swallow.",
+    priceSmall: "₦2,800",
+    priceSmallNum: 2800,
+    priceBig: "₦3,500",
+    priceBigNum: 3500,
+  },
+  {
+    id: 202,
+    name: "Vegetable/Okro with Swallow",
+    description: "Freshly chopped okro and leafy greens cooked savory and served with swallow.",
+    priceSmall: "₦2,500",
+    priceSmallNum: 2500,
+    priceBig: "₦3,200",
+    priceBigNum: 3200,
+  },
+  {
+    id: 203,
+    name: "Egusi/Ugu with Swallow",
+    description: "Hearty melon seed soup blended with fresh ugu leaves and served with swallow.",
+    priceSmall: "₦2,300",
+    priceSmallNum: 2300,
+    priceBig: "₦3,000",
+    priceBigNum: 3000,
+  },
+  {
+    id: 204,
+    name: "Egusi/Okazi with Swallow",
+    description: "Rich egusi soup simmered with sliced okazi leaves and paired with swallow.",
+    priceSmall: "₦2,600",
+    priceSmallNum: 2600,
+    priceBig: "₦3,300",
+    priceBigNum: 3300,
+  },
+  {
+    id: 205,
+    name: "Egusi/Onugbu with Swallow",
+    description: "Traditional melon seed and washed bitterleaf soup served hot with swallow.",
+    priceSmall: "₦2,400",
+    priceSmallNum: 2400,
+    priceBig: "₦3,100",
+    priceBigNum: 3100,
+  },
+];
+
 export default function MenuPage() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -249,6 +392,40 @@ const handleAddBestSeller = (
       price,
       image: dish.image,
       category: "Best Sellers",
+    });
+  };
+
+const handleAddRicePasta = (
+    e: React.MouseEvent<HTMLButtonElement>,
+    dish: RicePastaItem,
+    size: "Small" | "Big"
+  ) => {
+    triggerFlyToBag(e.currentTarget);
+
+    const price = size === "Small" ? dish.priceSmallNum : dish.priceBigNum;
+    addItem({
+      id: `rp-${dish.id}-${size.toLowerCase()}`,
+      name: `${dish.name} (${size})`,
+      price,
+      image: "",
+      category: "Rice & Pasta",
+    });
+  };
+
+  const handleAddSoupSwallow = (
+    e: React.MouseEvent<HTMLButtonElement>,
+    dish: SoupSwallowItem,
+    size: "Small" | "Big"
+  ) => {
+    triggerFlyToBag(e.currentTarget);
+
+    const price = size === "Small" ? dish.priceSmallNum : dish.priceBigNum;
+    addItem({
+      id: `ss-${dish.id}-${size.toLowerCase()}`,
+      name: `${dish.name} (${size})`,
+      price,
+      image: "",
+      category: "Soups & Swallow",
     });
   };
 
@@ -470,6 +647,196 @@ const handleAddBestSeller = (
           </div>
         </div>
       </section>
+
+
+{/* RICE & PASTA SECTION */}
+      <section
+        id="rice-and-pasta"
+        style={{ scrollMarginTop: `${stickyHeaderOffset + 64}px` }}
+        className="w-full bg-[radial-gradient(ellipse_at_12%_0%,rgba(227,208,10,0.8)_0%,rgba(227,208,10,0)_35%),linear-gradient(to_right,#ADBD1B_0%,#9BB61F_32%,#70AA28_48%,#4A9C33_64%,#2C913B_80%,#168B43_100%)] py-20 sm:py-28 px-4 sm:px-6 lg:px-8 scroll-mt-20 overflow-x-clip"
+      >
+        <div className="max-w-7xl mx-auto">
+          {/* Section Header (Left-Aligned) */}
+          <div className="text-left mb-10 sm:mb-14">
+            <span className="inline-block bg-brand-gold text-neutral-950 font-satoshi font-bold text-xs sm:text-sm uppercase tracking-[0.2em] px-5 py-2 rounded-full border-2 border-black shadow-[0_3px_0_0_#000000]">
+              02 · RICE &amp; PASTA
+            </span>
+
+            <h2 className="mt-4 font-clash font-bold text-3xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[1.03] text-neutral-950">
+              RICE &amp; PASTA
+            </h2>
+
+            <p className="mt-2 font-satoshi text-sm sm:text-base lg:text-lg text-neutral-600">
+              Hot Grains
+            </p>
+          </div>
+
+          {/* Sticky Left Image + Scrollable Right Item List */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            {/* Left Column: Sticky Image Container */}
+            <div
+              style={{ top: `${stickyHeaderOffset + 76}px` }}
+              className="lg:col-span-5 lg:sticky transition-[top] duration-300"
+            >
+              <div className="relative w-full aspect-[4/3] lg:aspect-[4/5] rounded-2xl overflow-hidden border-2 border-black shadow-[0_6px_0_0_#000000] bg-[#F7F3EB]">
+                <Image
+                  src="/favourite/fav-4.webp"
+                  alt="Jay's Kitchen Rice and Pasta Selection"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover object-center"
+                />
+              </div>
+            </div>
+
+            {/* Right Column: Vertical List of Rice & Pasta Items */}
+            <div className="lg:col-span-7 divide-y divide-black/15">
+              {RICE_AND_PASTA_ITEMS.map((dish) => (
+                <article
+                  key={dish.id}
+                  className="py-6 first:pt-0 last:pb-0 flex flex-col justify-between gap-4 text-left"
+                >
+                  <div>
+                    <h3 className="font-clash font-bold text-xl sm:text-2xl text-neutral-950 leading-snug">
+                      {dish.name}
+                    </h3>
+                    <p className="font-satoshi text-sm sm:text-base text-neutral-600 mt-1.5 leading-relaxed">
+                      {dish.description}
+                    </p>
+                  </div>
+
+{/* Small & Big Side-by-Side Price Buttons (Preserved Colors + Horizontal Layout) */}
+                  <div className="grid grid-cols-2 gap-3 font-satoshi">
+                    <button
+                      type="button"
+                      onClick={(e) => handleAddRicePasta(e, dish, "Small")}
+                      className="group flex items-center justify-between bg-white/85 hover:bg-neutral-950 text-neutral-950 hover:text-brand-gold border-2 border-black shadow-[0_4px_0_0_#000000] rounded-lg py-2.5 px-3 sm:px-4 transition-all duration-150 cursor-pointer active:translate-y-0.5 active:shadow-[0_1px_0_0_#000000]"
+                    >
+                      <span className="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-neutral-700 group-hover:text-brand-gold transition-colors">
+                        <ContainerIcon />
+                        <span>Small</span>
+                      </span>
+                      <span className="font-clash font-bold text-sm sm:text-base text-neutral-950 group-hover:text-white transition-colors">
+                        {dish.priceSmall}
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={(e) => handleAddRicePasta(e, dish, "Big")}
+                      className="group flex items-center justify-between bg-brand-gold hover:bg-white text-neutral-950 hover:text-neutral-950 border-2 border-black shadow-[0_4px_0_0_#000000] rounded-lg py-2.5 px-3 sm:px-4 transition-all duration-150 cursor-pointer active:translate-y-0.5 active:shadow-[0_1px_0_0_#000000]"
+                    >
+                      <span className="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-neutral-950 group-hover:text-neutral-950 transition-colors">
+                        <ContainerIcon />
+                        <span>Big</span>
+                      </span>
+                      <span className="font-clash font-bold text-sm sm:text-base text-neutral-950 group-hover:text-neutral-950 transition-colors">
+                        {dish.priceBig}
+                      </span>
+                    </button>
+                  </div>
+            </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      {/* SOUPS & SWALLOW SECTION */}
+      <section
+        id="soups-and-swallow"
+        style={{ scrollMarginTop: `${stickyHeaderOffset + 64}px` }}
+        className="w-full bg-white py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-black/10"
+      >
+        <div className="max-w-7xl mx-auto">
+          {/* Section Header (Left-Aligned) */}
+          <div className="text-left mb-10 sm:mb-14">
+            <span className="inline-block bg-brand-gold text-neutral-950 font-satoshi font-bold text-xs sm:text-sm uppercase tracking-[0.2em] px-5 py-2 rounded-full border-2 border-black shadow-[0_3px_0_0_#000000]">
+              03 · SOUPS &amp; SWALLOW
+            </span>
+
+            <h2 className="mt-4 font-clash font-bold text-3xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[1.03] text-neutral-950">
+              SOUPS &amp; SWALLOW
+            </h2>
+
+            <p className="mt-2 font-satoshi text-sm sm:text-base lg:text-lg text-neutral-600">
+              Native Pots
+            </p>
+          </div>
+
+          {/* Left Item List (~62%) + Sticky Right Image (~38%) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            {/* Left Column on Desktop: Vertical List of Soups & Swallow Items */}
+            <div className="order-2 lg:order-1 lg:col-span-7 divide-y divide-black/15">
+              {SOUPS_AND_SWALLOW_ITEMS.map((dish) => (
+                <article
+                  key={dish.id}
+                  className="py-6 first:pt-0 last:pb-0 flex flex-col justify-between gap-4 text-left"
+                >
+                  <div>
+                    <h3 className="font-clash font-bold text-xl sm:text-2xl text-neutral-950 leading-snug">
+                      {dish.name}
+                    </h3>
+                    <p className="font-satoshi text-sm sm:text-base text-neutral-600 mt-1.5 leading-relaxed">
+                      {dish.description}
+                    </p>
+                  </div>
+
+                  {/* Small & Big Side-by-Side Price Buttons */}
+                  <div className="grid grid-cols-2 gap-3 font-satoshi">
+                    <button
+                      type="button"
+                      onClick={(e) => handleAddSoupSwallow(e, dish, "Small")}
+                      className="group flex items-center justify-between bg-white/85 hover:bg-neutral-950 text-neutral-950 hover:text-brand-gold border-2 border-black shadow-[0_4px_0_0_#000000] rounded-lg py-2.5 px-3 sm:px-4 transition-all duration-150 cursor-pointer active:translate-y-0.5 active:shadow-[0_1px_0_0_#000000]"
+                    >
+                      <span className="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-neutral-700 group-hover:text-brand-gold transition-colors">
+                        <ContainerIcon />
+                        <span>Small</span>
+                      </span>
+                      <span className="font-clash font-bold text-sm sm:text-base text-neutral-950 group-hover:text-white transition-colors">
+                        {dish.priceSmall}
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={(e) => handleAddSoupSwallow(e, dish, "Big")}
+                      className="group flex items-center justify-between bg-brand-gold hover:bg-white text-neutral-950 hover:text-neutral-950 border-2 border-black shadow-[0_4px_0_0_#000000] rounded-lg py-2.5 px-3 sm:px-4 transition-all duration-150 cursor-pointer active:translate-y-0.5 active:shadow-[0_1px_0_0_#000000]"
+                    >
+                      <span className="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-neutral-950 group-hover:text-neutral-950 transition-colors">
+                        <ContainerIcon />
+                        <span>Big</span>
+                      </span>
+                      <span className="font-clash font-bold text-sm sm:text-base text-neutral-950 group-hover:text-neutral-950 transition-colors">
+                        {dish.priceBig}
+                      </span>
+                    </button>
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            {/* Right Column on Desktop: Sticky Image Container */}
+            <div
+              style={{ top: `${stickyHeaderOffset + 76}px` }}
+              className="order-1 lg:order-2 lg:col-span-5 lg:sticky transition-[top] duration-300"
+            >
+              <div className="relative w-full aspect-[4/3] lg:aspect-[4/5] rounded-2xl overflow-hidden border-2 border-black shadow-[0_6px_0_0_#000000] bg-[#F7F3EB]">
+                <Image
+                  src="/favourite/fav-2.webp"
+                  alt="Jay's Kitchen Soups and Swallow Selection"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover object-center"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
       {/* FLY-TO-BAG ANIMATION LAYER */}
       {flyingItems.map((item) => (
         <motion.div

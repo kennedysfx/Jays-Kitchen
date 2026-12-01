@@ -172,30 +172,31 @@ export default function CartDrawer() {
                 </div>
 
                 {/* Scrollable Items List */}
-                <div className="flex-1 overflow-y-auto px-5 sm:px-7 py-5 space-y-4">
+                <div className="flex-1 overflow-y-auto overflow-x-hidden px-5 sm:px-7 py-5 space-y-4">
                   {items.map((item) => {
                     const key = `${item.id}-${item.selectedOption || "default"}`;
                     return (
-                      <div
+                     <div
                         key={key}
-                        className="flex gap-3.5 p-3.5 bg-white border-2 border-black rounded-[10px] shadow-[0_4px_0_0_#000000]"
+                        className="flex items-start gap-3.5 p-3.5 bg-white border-2 border-black rounded-[10px] shadow-[0_4px_0_0_#000000] w-full overflow-hidden"
                       >
                         {/* Thumbnail */}
-                        <div className="relative w-20 h-20 rounded-[8px] overflow-hidden border border-black/20 bg-neutral-100 shrink-0">
-                          <Image
-                            src={item.image}
-                            alt={item.name}
-                            fill
-                            sizes="80px"
-                            className="object-cover object-center"
-                          />
-                        </div>
-
+                        {item.image && item.image.trim() !== "" && (
+                          <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-[8px] overflow-hidden border border-black/20 bg-neutral-100 shrink-0">
+                            <Image
+                              src={item.image}
+                              alt={item.name}
+                              fill
+                              sizes="80px"
+                              className="object-cover object-center"
+                            />
+                          </div>
+                        )}
                         {/* Item Details & Quantity Controls */}
                         <div className="flex-1 min-w-0 flex flex-col justify-between">
                           <div className="flex items-start justify-between gap-2">
-                            <div>
-                              <h3 className="font-clash font-bold text-base sm:text-lg text-neutral-950 leading-tight truncate">
+                            <div className="flex-1 min-w-0">
+                              <h3 className="font-clash font-bold text-sm sm:text-base text-neutral-950 leading-snug break-words">
                                 {item.name}
                               </h3>
                               {item.selectedOption && (
@@ -209,15 +210,15 @@ export default function CartDrawer() {
                               type="button"
                               onClick={() => removeItem(item.id, item.selectedOption)}
                               aria-label={`Remove ${item.name}`}
-                              className="text-neutral-400 hover:text-red-600 transition-colors p-1 cursor-pointer"
+                              className="shrink-0 text-neutral-400 hover:text-red-600 transition-colors p-1 cursor-pointer"
                             >
                               <Trash2 className="w-4 h-4" />
                             </button>
                           </div>
 
-                          <div className="flex items-center justify-between mt-3">
+                          <div className="flex items-center justify-between gap-2 mt-3">
                             {/* Stepper */}
-                            <div className="inline-flex items-center border-2 border-black rounded-full bg-[#F7F3EB] overflow-hidden">
+                            <div className="inline-flex items-center border-2 border-black rounded-full bg-[#F7F3EB] overflow-hidden shrink-0">
                               <button
                                 type="button"
                                 onClick={() =>
@@ -252,7 +253,7 @@ export default function CartDrawer() {
                             </div>
 
                             {/* Line Total */}
-                            <span className="font-clash font-bold text-base text-neutral-950">
+                            <span className="font-clash font-bold text-sm sm:text-base text-neutral-950 shrink-0">
                               {formatNaira(item.price * item.quantity)}
                             </span>
                           </div>
