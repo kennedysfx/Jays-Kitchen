@@ -271,7 +271,7 @@ export default function ServicesPage() {
             </Link>
 
             <Link
-              href="/#menu"
+              href="/menu"
               className="inline-flex items-center justify-center bg-neutral-950/60 hover:bg-white text-white hover:text-neutral-950 font-satoshi font-bold text-sm sm:text-base px-8 py-3.5 rounded-full border-2 border-white transition-colors duration-200"
             >
               View Menu
