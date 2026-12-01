@@ -341,7 +341,7 @@ export default function ContactPage() {
               {/* Always Side-by-Side Buttons */}
               <div className="grid grid-cols-2 gap-2.5 sm:gap-4 w-full">
                 <a
-                  href="https://wa.me/2349061645790"
+                  href="/menu"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full bg-brand-gold hover:bg-brand-gold/90 text-neutral-950 font-satoshi font-bold text-xs sm:text-base px-2 sm:px-6 py-3.5 sm:py-4 rounded-none transition-all duration-300 hover:scale-[1.02] shadow-md text-center flex items-center justify-center whitespace-nowrap"
