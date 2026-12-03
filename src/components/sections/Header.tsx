@@ -131,7 +131,8 @@ export default function Header({
             <div className="hidden xl:flex items-center gap-3.5">
               <CartButton showSolid={showSolid} />
 
-              <button
+              <Link
+              href="/menu"
                 className={`px-8 py-2.5 font-satoshi uppercase tracking-widest font-bold text-xs transition-all duration-300 border rounded-r-[20px] ${
                   showSolid
                     ? "bg-neutral-950 text-white border-neutral-950 hover:bg-transparent hover:text-neutral-950"
@@ -139,7 +140,7 @@ export default function Header({
                 }`}
               >
                 Order
-              </button>
+              </Link>
             </div>
 
             {/* Mobile bag icon + hamburger */}
@@ -199,9 +200,12 @@ export default function Header({
                 ))}
 
                 <div className="pt-2">
-                  <button className="w-full py-4 bg-neutral-950 text-white font-satoshi uppercase tracking-widest font-bold text-sm shadow-md rounded-r-[1px]">
-                    Order on Whatsapp
-                  </button>
+                    <Link
+                      href="/menu"
+                      className="inline-flex items-center justify-center w-full py-4 bg-neutral-950 text-white font-satoshi uppercase tracking-widest font-bold text-sm shadow-md rounded-r-[1px]"
+                    >
+                      View Menu to Order
+                    </Link>
                 </div>
               </div>
             </motion.div>

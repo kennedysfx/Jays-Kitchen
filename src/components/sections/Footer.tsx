@@ -3,6 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion, Variants } from "framer-motion";
+import { useCart } from "@/context/CartContext";
+
+
 
 const WhatsAppIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
@@ -40,6 +43,10 @@ const fadeUp: Variants = {
 };
 
 export default function Footer() {
+const { addItem, openDrawer } = useCart();
+
+
+
   return (
     <footer className="w-full bg-neutral-950 text-white pt-16 sm:pt-20 pb-8 px-6 font-satoshi relative z-10">
       <div className="container mx-auto max-w-7xl">
@@ -112,13 +119,14 @@ export default function Footer() {
               Send us your list on WhatsApp and we&apos;ll have it cooked, packed, and on the way.
             </p>
             <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
-              <Link
-                href="#whatsapp"
+              <button
+                type="button"
+                onClick={openDrawer}
                 className="inline-flex items-center gap-2 bg-brand-gold text-neutral-950 font-satoshi font-semibold text-xs uppercase tracking-widest px-6 py-3 rounded-full hover:bg-brand-gold/90 transition-colors duration-300"
               >
                 <WhatsAppIcon />
                 Order Now
-              </Link>
+              </button>
             </motion.div>
           </motion.div>
 
