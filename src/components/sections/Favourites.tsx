@@ -1,7 +1,30 @@
 "use client";
 
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import { motion, Variants } from "framer-motion";
+import { motion, AnimatePresence, Variants } from "framer-motion";
+import { X } from "lucide-react";
+import { useCart } from "@/context/CartContext";
+
+interface FavouriteItem {
+  id: number;
+  image: string;
+  alt: string;
+  name: string;
+  description: string;
+  priceSmall: string;
+  priceSmallNum: number;
+  priceBig: string;
+  priceBigNum: number;
+}
+
+interface FlyingContainer {
+  id: number;
+  startX: number;
+  startY: number;
+  endX: number;
+  endY: number;
+}
 
 // Minimalist to-go container icon
 const ContainerIcon = () => (
@@ -53,7 +76,7 @@ const SparkleStarIcon = () => (
   </svg>
 );
 
-const favouriteItems = [
+const favouriteItems: FavouriteItem[] = [
   {
     id: 1,
     image: "/favourite/fav-1.webp",
@@ -61,7 +84,9 @@ const favouriteItems = [
     name: "White Rice & Peppered Chicken Stew",
     description: "White rice served with a rich, spicy peppered chicken stew.",
     priceSmall: "₦3,500",
+    priceSmallNum: 3500,
     priceBig: "₦4,000",
+    priceBigNum: 4000,
   },
   {
     id: 2,
@@ -71,7 +96,9 @@ const favouriteItems = [
     description:
       "Soft white rice paired with a tasty, lightly spiced chicken sauce that hits different.",
     priceSmall: "₦2,700",
+    priceSmallNum: 2700,
     priceBig: "₦3,200",
+    priceBigNum: 3200,
   },
   {
     id: 3,
@@ -81,7 +108,9 @@ const favouriteItems = [
     description:
       "Loaded vegetable soup packed with assorted meat and fish, served hot with your choice of swallow.",
     priceSmall: "₦2,800",
+    priceSmallNum: 2800,
     priceBig: "₦3,500",
+    priceBigNum: 3500,
   },
   {
     id: 4,
@@ -91,7 +120,9 @@ const favouriteItems = [
     description:
       "Party jollof done right, paired with well-peppered, smoky chicken.",
     priceSmall: "₦3,500",
+    priceSmallNum: 3500,
     priceBig: "₦4,000",
+    priceBigNum: 4000,
   },
 ];
 
@@ -107,9 +138,11 @@ const itemVariants: Variants = {
 function FavouriteCard({
   item,
   index,
+  onOpenPopup,
 }: {
-  item: (typeof favouriteItems)[number];
+  item: FavouriteItem;
   index: number;
+  onOpenPopup: (dish: FavouriteItem) => void;
 }) {
   return (
     <motion.div
@@ -131,7 +164,7 @@ function FavouriteCard({
       className="h-full"
     >
       {/* Stationary card with sharp black border; image inside rises/zooms on hover */}
-      <div className="relative w-full h-full flex flex-col rounded-none  bg-white shadow-[0_8px_10px_rgb(0,0,0,0.05)] overflow-hidden group">
+      <div className="relative w-full h-full flex flex-col rounded-none bg-white shadow-[0_8px_10px_rgb(0,0,0,0.05)] overflow-hidden group">
         {/* Dish Image with Hover Rise/Zoom */}
         <div className="relative w-full aspect-5/4 overflow-hidden cursor-pointer">
           <Image
@@ -182,21 +215,12 @@ function FavouriteCard({
             </div>
 
             {/* Order Button */}
-            <button className="w-full bg-brand-gold text-neutral-950 hover:bg-neutral-950 hover:text-white py-3 text-sm font-bold uppercase tracking-[0.15em] transition-colors duration-300 flex items-center justify-center gap-2 group/btn shadow-sm">
+            <button
+              type="button"
+              onClick={() => onOpenPopup(item)}
+              className="w-full bg-brand-gold text-neutral-950 hover:bg-neutral-950 hover:text-white py-3 text-sm font-bold uppercase tracking-[0.15em] transition-colors duration-300 flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+            >
               Order Now
-              <svg
-                className="w-4 h-4 transform group-hover/btn:translate-x-1 transition-transform"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2.5}
-                  d="M14 5l7 7m0 0l-7 7m7-7H3"
-                />
-              </svg>
             </button>
           </div>
         </div>
@@ -206,6 +230,70 @@ function FavouriteCard({
 }
 
 export default function Favourites() {
+  const { addItem } = useCart();
+  const [selectedDish, setSelectedDish] = useState<FavouriteItem | null>(null);
+  const [flyingItems, setFlyingItems] = useState<FlyingContainer[]>([]);
+
+  useEffect(() => {
+    if (!selectedDish) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedDish(null);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [selectedDish]);
+
+  const triggerFlyToBag = (sourceEl: HTMLButtonElement) => {
+    const startRect = sourceEl.getBoundingClientRect();
+    const startX = startRect.left + startRect.width / 2;
+    const startY = startRect.top + startRect.height / 2;
+
+    const targets = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-cart-bag-target]")
+    );
+    const visibleTarget =
+      targets.find((el) => {
+        const r = el.getBoundingClientRect();
+        return r.width > 0 && r.height > 0;
+      }) || targets[0];
+
+    const endRect = visibleTarget?.getBoundingClientRect();
+    const endX = endRect ? endRect.left + endRect.width / 2 : window.innerWidth - 40;
+    const endY = endRect ? endRect.top + endRect.height / 2 : 32;
+
+    const flightId = Date.now() + Math.random();
+    setFlyingItems((prev) => [
+      ...prev,
+      { id: flightId, startX, startY, endX, endY },
+    ]);
+
+    setTimeout(() => {
+      setFlyingItems((prev) => prev.filter((fly) => fly.id !== flightId));
+    }, 650);
+  };
+
+  const handleConfirmSize = (
+    e: React.MouseEvent<HTMLButtonElement>,
+    size: "Small" | "Big"
+  ) => {
+    if (!selectedDish) return;
+
+    triggerFlyToBag(e.currentTarget);
+
+    const price =
+      size === "Small" ? selectedDish.priceSmallNum : selectedDish.priceBigNum;
+    addItem({
+      id: `fav-${selectedDish.id}-${size.toLowerCase()}`,
+      name: `${selectedDish.name} (${size})`,
+      price,
+      image: selectedDish.image,
+      category: "Favourites",
+    });
+
+    setSelectedDish(null);
+  };
+
   return (
     <section
       id="favourite"
@@ -256,7 +344,12 @@ export default function Favourites() {
         {/* Grid Section */}
         <div className="mt-16 sm:mt-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
           {favouriteItems.map((item, index) => (
-            <FavouriteCard key={item.id} item={item} index={index} />
+            <FavouriteCard
+              key={item.id}
+              item={item}
+              index={index}
+              onOpenPopup={(dish) => setSelectedDish(dish)}
+            />
           ))}
         </div>
 
@@ -271,9 +364,106 @@ export default function Favourites() {
           <p className="font-satoshi text-neutral-950 font-bold text-lg sm:text-xl mb-6">
             Good food speaks for itself, just ask the people who order from us every week.
           </p>
-
         </motion.div>
       </div>
+
+      {/* SIZE PROMPT POP-UP */}
+      <AnimatePresence>
+        {selectedDish && (
+          <div
+            className="fixed inset-0 z-[80] flex items-center justify-center p-4 bg-black/60 font-satoshi"
+            onClick={() => setSelectedDish(null)}
+          >
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="size-popup-title"
+              initial={{ opacity: 0, scale: 0.94, y: 8 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.94, y: 8 }}
+              transition={{ duration: 0.18 }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-sm bg-[#F7F3EB] text-neutral-950 border-2 border-black shadow-[0_6px_0_0_#000000] rounded-xl p-5"
+            >
+              <div className="flex items-start justify-between gap-3 mb-3">
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-widest text-neutral-600">
+                    Select Size
+                  </p>
+                  <h3
+                    id="size-popup-title"
+                    className="font-clash font-bold text-lg sm:text-xl text-neutral-950 leading-snug mt-0.5"
+                  >
+                    {selectedDish.name}
+                  </h3>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setSelectedDish(null)}
+                  aria-label="Close size prompt"
+                  className="w-8 h-8 rounded-full bg-white hover:bg-neutral-950 text-neutral-950 hover:text-white border-2 border-black flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+                >
+                  <X className="w-4 h-4 stroke-[2.5]" />
+                </button>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3 mt-4">
+                <button
+                  type="button"
+                  onClick={(e) => handleConfirmSize(e, "Small")}
+                  className="flex flex-col items-center justify-center bg-white hover:bg-neutral-950 text-neutral-950 hover:text-brand-gold border-2 border-black shadow-[0_4px_0_0_#000000] rounded-lg py-3 px-3 transition-colors cursor-pointer group"
+                >
+                  <span className="flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-neutral-700 group-hover:text-brand-gold">
+                    <ContainerIcon />
+                    <span>Small</span>
+                  </span>
+                  <span className="font-clash font-bold text-base text-neutral-950 group-hover:text-white mt-0.5">
+                    {selectedDish.priceSmall}
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={(e) => handleConfirmSize(e, "Big")}
+                  className="flex flex-col items-center justify-center bg-brand-gold hover:bg-neutral-950 text-neutral-950 hover:text-brand-gold border-2 border-black shadow-[0_4px_0_0_#000000] rounded-lg py-3 px-3 transition-colors cursor-pointer group"
+                >
+                  <span className="flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-neutral-950 group-hover:text-brand-gold">
+                    <ContainerIcon />
+                    <span>Big</span>
+                  </span>
+                  <span className="font-clash font-bold text-base text-neutral-950 group-hover:text-white mt-0.5">
+                    {selectedDish.priceBig}
+                  </span>
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      {/* FLY-TO-BAG ANIMATION LAYER */}
+      {flyingItems.map((item) => (
+        <motion.div
+          key={item.id}
+          initial={{
+            x: item.startX - 16,
+            y: item.startY - 16,
+            scale: 1,
+            opacity: 1,
+          }}
+          animate={{
+            x: item.endX - 16,
+            y: item.endY - 16,
+            scale: 0.35,
+            opacity: 0.2,
+          }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="fixed top-0 left-0 z-[100] pointer-events-none w-8 h-8 rounded-full bg-brand-gold text-neutral-950 border-2 border-black flex items-center justify-center"
+        >
+          <ContainerIcon />
+        </motion.div>
+      ))}
     </section>
   );
 }
