@@ -5,7 +5,15 @@ import Link from "next/link";
 import { motion, Variants } from "framer-motion";
 import { useCart } from "@/context/CartContext";
 
-
+const quickLinks = [
+  { label: "Home", href: "/" },
+  { label: "Menu", href: "/menu" },
+  { label: "Services", href: "/services" },
+  { label: "Contact", href: "/contact" },
+  { label: "Favourite", href: "/#favourite" },
+  { label: "How It Works", href: "/#how-it-works" },
+  { label: "Reviews", href: "/#reviews" },
+];
 
 const WhatsAppIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
@@ -43,42 +51,61 @@ const fadeUp: Variants = {
 };
 
 export default function Footer() {
-const { addItem, openDrawer } = useCart();
-
-
+  const { openDrawer } = useCart();
 
   return (
     <footer className="w-full bg-neutral-950 text-white pt-16 sm:pt-20 pb-8 px-6 font-satoshi relative z-10">
       <div className="container mx-auto max-w-7xl">
-
         {/* Top Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-10 pb-12 sm:pb-16 border-b border-neutral-800">
-
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-10 pb-12 sm:pb-16 border-b border-neutral-800">
           {/* Brand Column */}
           <motion.div
             variants={fadeUp}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.3 }}
-            className="flex flex-col sm:col-span-2 lg:col-span-1"
+            className="flex flex-col"
           >
-<div className="flex items-center gap-3 mb-5">
-  <div className="relative w-[50px] h-[50px] rounded-full overflow-hidden flex-shrink-0">
-    <Image 
-      src="/logo-white.png" 
-      alt="Jay's Kitchen Logo" 
-      fill 
-      sizes="50px"
-      className="object-contain" 
-    />
-  </div>
-  <span className="font-satoshi font-bold text-lg text-white">
-    Jay<span className="text-brand-gold">&apos;</span>s Kitchen
-  </span>
-</div>
+            <div className="flex items-center gap-3 mb-5">
+              <div className="relative w-[50px] h-[50px] rounded-full overflow-hidden flex-shrink-0">
+                <Image
+                  src="/logo-white.png"
+                  alt="Jay's Kitchen Logo"
+                  fill
+                  sizes="50px"
+                  className="object-contain"
+                />
+              </div>
+              <span className="font-satoshi font-bold text-lg text-white">
+                Jay<span className="text-brand-gold">&apos;</span>s Kitchen
+              </span>
+            </div>
             <p className="text-neutral-400 text-sm leading-relaxed max-w-sm">
               Authentic Nigerian comfort food, cooked fresh and delivered hot across Nsukka. No stress, no wahala, just real food, whenever the craving hits.
             </p>
+          </motion.div>
+
+          {/* Quick Links Column */}
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ delay: 0.08 }}
+          >
+            <h4 className="font-clash font-bold text-brand-gold text-lg mb-5">Quick Links</h4>
+            <ul className="flex flex-col gap-3">
+              {quickLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-neutral-400 text-sm hover:text-brand-gold transition-colors duration-300"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </motion.div>
 
           {/* Contact Column */}
@@ -87,7 +114,7 @@ const { addItem, openDrawer } = useCart();
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.3 }}
-            transition={{ delay: 0.1 }}
+            transition={{ delay: 0.16 }}
           >
             <h4 className="font-clash font-bold text-brand-gold text-lg mb-5">Get In Touch</h4>
             <ul className="flex flex-col gap-4">
@@ -97,7 +124,7 @@ const { addItem, openDrawer } = useCart();
               </li>
               <li className="flex items-start gap-3 text-neutral-400 text-sm">
                 <span className="text-brand-gold mt-0.5 flex-shrink-0"><PhoneIcon /></span>
-                +234 800 000 0000
+                +234 814 992 7763
               </li>
               <li className="flex items-start gap-3 text-neutral-400 text-sm">
                 <span className="text-brand-gold mt-0.5 flex-shrink-0"><ClockIcon /></span>
@@ -112,11 +139,11 @@ const { addItem, openDrawer } = useCart();
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.3 }}
-            transition={{ delay: 0.2 }}
+            transition={{ delay: 0.24 }}
           >
             <h4 className="font-clash font-bold text-brand-gold text-lg mb-5">Ready To Order?</h4>
             <p className="text-neutral-400 text-sm leading-relaxed mb-5">
-              Send us your list on WhatsApp and we&apos;ll have it cooked, packed, and on the way.
+              Send us your order and we&apos;ll have it cooked, packed, and on the way.
             </p>
             <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
               <button
@@ -129,21 +156,19 @@ const { addItem, openDrawer } = useCart();
               </button>
             </motion.div>
           </motion.div>
-
         </div>
 
-                   {/* Bottom Bar */}
-                        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 text-xs text-neutral-500">
-                          <p>&copy; {new Date().getFullYear()} Jay&apos;s Kitchen. All rights reserved.</p>
-                          <div className="flex items-center gap-6">
-                            <Link href="/terms" className="hover:text-neutral-300 transition-colors duration-300">
-                              Terms of Service
-                            </Link>
-                           <p>Made fresh in Nsukka.</p>
-                          </div>
-                        </div>
-
-                     </div>
-                   </footer>
-                 );
-               }
+        {/* Bottom Bar */}
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 text-xs text-neutral-500">
+          <p>&copy; {new Date().getFullYear()} Jay&apos;s Kitchen. All rights reserved.</p>
+          <div className="flex items-center gap-6">
+            <Link href="/terms" className="hover:text-neutral-300 transition-colors duration-300">
+              Terms of Service
+            </Link>
+            <p>Made fresh in Nsukka.</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
