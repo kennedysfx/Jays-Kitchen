@@ -348,10 +348,10 @@ export default function ContactPage() {
                 </a>
 
                 <a
-                  href="tel:09061645790"
+                  href="tel:08149927763"
                   className="w-full bg-neutral-950 hover:bg-neutral-900 text-white font-satoshi font-bold text-xs sm:text-base px-2 sm:px-6 py-3.5 sm:py-4 rounded-none transition-all duration-300 hover:scale-[1.02] shadow-md text-center flex items-center justify-center whitespace-nowrap"
                 >
-                  Call 09061645790
+                  Call 08149927763
                 </a>
               </div>
             </motion.div>

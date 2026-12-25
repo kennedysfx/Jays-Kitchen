@@ -8,7 +8,7 @@ import Topbar from "@/components/sections/Topbar";
 import Header from "@/components/sections/Header";
 
 // ONE place to change the WhatsApp number (country code + number, no "+", spaces, or dashes)
-const WHATSAPP_NUMBER = "2349061645790";
+const WHATSAPP_NUMBER = "2348149927763";
 
 // Builds a WhatsApp link for any button. Each button passes its own message.
 const getWhatsAppLink = (message: string) =>

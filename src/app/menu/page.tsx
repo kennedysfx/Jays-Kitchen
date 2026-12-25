@@ -746,7 +746,7 @@ const handleAddRicePasta = (
 
 
             <a
-              href="tel:+2349061645790"
+              href="tel:+2348149927763"
               className="inline-flex items-center justify-center gap-2 whitespace-nowrap bg-neutral-950/60 hover:bg-white text-white hover:text-neutral-950 font-satoshi font-bold text-sm sm:text-base px-5 sm:px-8 py-3.5 rounded-full border-2 border-white transition-colors duration-200"
             >
               <svg
